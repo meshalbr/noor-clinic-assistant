@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3B3A">
+<title>المساعد الذكي</title>
+<link rel="stylesheet" href="/static/chat.css">
+<script src="/static/chat.js" defer></script>
+<script src="/static/landing.js" defer></script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ============================== top bar ============================== -->
+<header class="topbar">
+  <div class="mark"><span class="mark-dot"></span><b id="brandName">المساعد الذكي</b></div>
+  <nav class="links">
+    <a href="#help">وش يسوي لعيادتك</a>
+    <a href="#different">ليش مختلف</a>
+    <a href="#safe">الأمان</a>
+    <a href="#start">كيف نبدأ</a>
+  </nav>
+  <a class="cta-mini" href="#chatPanel">جرّبه الحين</a>
+</header>
+
+<!-- ============================== hero + live chat ============================== -->
+<main class="stage">
+  <section class="hero">
+    <p class="eyebrow"><span class="pulse"></span> تجربة حية على عيادة تجريبية</p>
+    <h1>موظف استقبال <em>ذكي</em><br>ما ينام ولا يتأخر في الرد</h1>
+    <p class="lead">يرد على مرضاك بلهجتهم، يحجز ويغيّر المواعيد، ويجاوب عن الأسعار والدوام والتأمين.
+      وكل هذا وبيانات مرضاك في أمان.</p>
+    <div class="stats">
+      <div><b>24/7</b><span>يرد في أي وقت، حتى بعد الدوام</span></div>
+      <div><b>0</b><span>مواعيد تتغير بدون موافقة المريض</span></div>
+      <div><b>14/14</b><span>نجح في اختبار حي ضد محاولات التلاعب</span></div>
+    </div>
+    <ul class="trust">
+      <li><span class="ic lock"></span> ما يفتح ملف أحد إلا برمز يوصل جواله</li>
+      <li><span class="ic hand"></span> ما ينفذ أي تغيير إلا لما المريض يضغط «تأكيد»</li>
+      <li><span class="ic doc"></span> يجاوب من معلومات عيادتك فقط، وإذا ما يعرف يحوّل لموظف</li>
+    </ul>
+    <p class="try-hint">جرّب تكتب: «أبي موعد أسنان» أو «بكم الكشف؟» ← في المحادثة</p>
+  </section>
+
+  <section class="chat" id="chatPanel" aria-label="المحادثة">
+    <div class="ring" aria-hidden="true"></div>
+    <header class="chat-head">
+      <div class="avatar" id="avatar">ن<i class="online"></i></div>
+      <div class="who">
+        <strong id="botName">المساعد</strong>
+        <span class="status" id="clinicName">متصل</span>
+      </div>
+      <button class="human" id="humanBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z"/></svg>
+        كلم موظف
+      </button>
+    </header>
+    <p class="disclosure"><span class="ai-badge">AI</span> تتحدث مع مساعد ذكي · للحالات الطارئة اتصل <a id="emergencyLink" href="tel:997">997</a></p>
+
+    <div class="log" id="log" role="log" aria-live="polite"></div>
+
+    <div class="quick" id="quick"></div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <textarea id="input" rows="1" maxlength="500" placeholder="اكتب رسالتك…" aria-label="رسالتك"></textarea>
+      <button type="submit" id="send" aria-label="إرسال">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.3 10l12.5 2-12.5 2z"/></svg>
+      </button>
+    </form>
+    <div class="counter" id="counter"></div>
+  </section>
+</main>
+
+<!-- ============================== what it does for the clinic ============================== -->
+<section class="band" id="help">
+  <div class="band-head reveal">
+    <p class="kicker">وش يسوي لعيادتك؟</p>
+    <h2>يشيل عن فريقك الشغل المتكرر،<br>ويخلّي المريض يحس إنه مهم</h2>
+  </div>
+  <div class="cards4">
+    <article class="feat reveal"><span class="fi f1"></span><h3>يرد فورًا</h3>
+      <p>في الليل، في الويكند، وفي وقت الزحمة. ما فيه مريض يرسل وينتظر لين يمل.</p></article>
+    <article class="feat reveal"><span class="fi f2"></span><h3>يحجز ويغيّر المواعيد</h3>
+      <p>يعرض الأوقات الفاضية، والمريض يختار بضغطة. كل شي يدخل في جدول العيادة مباشرة.</p></article>
+    <article class="feat reveal"><span class="fi f3"></span><h3>يتكلم بلهجة مرضاك</h3>
+      <p>نجدي، حجازي، شرقاوي، جنوبي أو فصحى. يفهم «أبي موعد بكرة العصر» زي ما يفهمها موظفك.</p></article>
+    <article class="feat reveal"><span class="fi f4"></span><h3>يعرف متى يوقف</h3>
+      <p>شكوى، سؤال طبي، أو مريض زعلان؟ يحوّله لموظف على طول، ومعه ملخص للطلب.</p></article>
+  </div>
+</section>
+
+<!-- ============================== why different ============================== -->
+<section class="band alt" id="different">
+  <div class="band-head reveal">
+    <p class="kicker">ليش مختلف عن أي «شات بوت»؟</p>
+    <h2>أغلب برامج المحادثة تتكلم حلو…<br>بس ما تعرف حدودها</h2>
+  </div>
+  <div class="compare reveal">
+    <div class="crow chead"><span></span><span>برنامج محادثة عادي</span><span class="ours">مساعدنا</span></div>
+    <div class="crow"><span>من وين يجيب الجواب؟</span><span class="bad">من عنده، وأحيانًا يخترع</span><span class="good">من معلومات عيادتك فقط</span></div>
+    <div class="crow"><span>تغيير موعد المريض</span><span class="bad">ينفذه بنفسه إذا انطلب منه</span><span class="good">بس لما المريض يضغط «تأكيد»</span></div>
+    <div class="crow"><span>ملف المريض</span><span class="bad">أي أحد يكتب رقم هوية يشوفه</span><span class="good">رمز يوصل جوال صاحب الملف</span></div>
+    <div class="crow"><span>ملفات الموظفين والرواتب</span><span class="bad">ممكن تطلع لأي أحد</span><span class="good">كل ملف له صلاحية، والعميل ما يوصله</span></div>
+    <div class="crow"><span>لما ما يعرف الجواب</span><span class="bad">يخمّن</span><span class="good">يقول «ما أعرف» ويحوّلك لموظف</span></div>
+    <div class="crow"><span>اللهجة</span><span class="bad">فصحى رسمية أو إنجليزي</span><span class="good">لهجة سعودية طبيعية</span></div>
+  </div>
+</section>
+
+<!-- ============================== security ============================== -->
+<section class="band dark" id="safe">
+  <div class="band-head reveal">
+    <p class="kicker">الأمان أول شي</p>
+    <h2>تعلّمنا من أخطاء غيرنا،<br>وقفّلنا كل باب بخمسة أقفال</h2>
+  </div>
+  <div class="locks">
+    <article class="lockcard reveal"><b>1</b><h3>رمز التحقق</h3><p>ما يشوف أحد مواعيد أحد. لازم رمز يوصل للجوال المسجل في الملف.</p></article>
+    <article class="lockcard reveal"><b>2</b><h3>زر التأكيد</h3><p>الذكاء الاصطناعي يقترح فقط. التغيير ما يصير إلا بضغطة المريض نفسه.</p></article>
+    <article class="lockcard reveal"><b>3</b><h3>ما يخترع</h3><p>أي سعر أو موعد أو رقم لازم يكون موجود في بيانات عيادتك، وإلا ما يطلع للمريض.</p></article>
+    <article class="lockcard reveal"><b>4</b><h3>صلاحيات للملفات</h3><p>ملف الرواتب للموارد البشرية، وملف الأسعار للعملاء. كل واحد يشوف اللي يخصه بس.</p></article>
+    <article class="lockcard reveal"><b>5</b><h3>سجل لكل شي</h3><p>كل دخول وكل تغيير مسجل. وتقدر توقف المساعد بضغطة زر، وكل الرسائل تروح لموظفيك.</p></article>
+  </div>
+  <div class="lessons reveal">
+    <p class="lesson"><span>شركة طيران</span>دفعت تعويض لأن برنامجها اخترع سياسة استرجاع ← عندنا ما يطلع رقم أو وعد إلا من بياناتك</p>
+    <p class="lesson"><span>معرض سيارات</span>برنامجه «وافق» يبيع سيارة بدولار واحد ← عندنا البرنامج ما يقدر ينفذ شي بنفسه</p>
+    <p class="lesson"><span>شركة توظيف عالمية</span>كلمة مرورها 123456 وانكشفت ملايين المحادثات ← عندنا كلمات مرور قوية وقفل بعد 5 محاولات</p>
+  </div>
+</section>
+
+<!-- ============================== proof + start ============================== -->
+<section class="band" id="start">
+  <div class="proof reveal">
+    <div><b>37</b><span>اختبار أمان تلقائي يشتغل مع كل تعديل</span></div>
+    <div><b>14/14</b><span>في اختبار حي بمحاولات تلاعب حقيقية</span></div>
+    <div><b>60</b><span>مهمة باللهجة السعودية قيّمنا عليها 6 نماذج ذكاء اصطناعي قبل ما نختار</span></div>
+  </div>
+  <div class="band-head reveal">
+    <p class="kicker">كيف نبدأ؟</p>
+    <h2>ثلاث خطوات، وأنت ما تحتاج تفهم في التقنية</h2>
+  </div>
+  <ol class="steps">
+    <li class="reveal"><b>1</b><h3>نجهّز معلومات عيادتك</h3><p>الأطباء، الأوقات، الأسعار، التأمين والتعليمات. أنت تعطينا، واحنا نرتبها.</p></li>
+    <li class="reveal"><b>2</b><h3>تجربة على عيادتك</h3><p>تشوف بنفسك كيف يرد ويحجز، وتعدل أي شي قبل ما يوصل للمرضى.</p></li>
+    <li class="reveal"><b>3</b><h3>تشغيل ومتابعة</h3><p>لوحة تحكم تشوف فيها كل محادثة وكل حجز، واحنا نتابع معك.</p></li>
+  </ol>
+  <a class="cta-big reveal" href="#chatPanel">جرّب المساعد الحين ↑</a>
+</section>
+
+<footer class="foot">مساعد تجريبي على عيادة وهمية لأغراض العرض. البيانات كلها غير حقيقية.</footer>
+</body>
+</html>

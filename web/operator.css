@@ -1,0 +1,18 @@
+/* operator dashboard: admin.css first (same look), then these few additions */
+.side { background: #111827; }
+.toolbar { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin-bottom: 12px; }
+.toolbar label { min-width: 160px; }
+.scroll { overflow-x: auto; }
+.scroll table { min-width: 900px; }
+td .btn + .btn { margin-inline-start: 6px; }
+.tag.ok { background: #dcfce7; color: #166534; } .tag.off { background: #fee2e2; color: #991b1b; }
+.tag.trial { background: #e0f2fe; color: #075985; } .tag.paused, .tag.ended { background: #f1f5f9; color: #475569; }
+.op-dialog { border: 0; border-radius: 18px; padding: 22px; width: min(560px, 94vw); box-shadow: 0 30px 70px -25px rgba(15,23,42,.45); }
+.op-dialog::backdrop { background: rgba(15,23,42,.45); }
+.op-dialog h3 { margin: 0 0 12px; }
+.op-dialog .actions { display: flex; gap: 8px; justify-content: flex-start; margin-top: 14px; }
+.checks { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13.5px; }
+.checks label { display: flex; flex-direction: row; gap: 6px; align-items: center; color: var(--ink); }
+.secret { direction: ltr; font: 600 18px/1.6 ui-monospace, Consolas, monospace; background: #f8fafc; border: 1px dashed var(--line);
+  border-radius: 12px; padding: 10px 14px; user-select: all; text-align: center; }
+.list-bad { color: #991b1b; margin: 6px 0; padding-inline-start: 20px; } .list-warn { color: #92400e; margin: 6px 0; padding-inline-start: 20px; }

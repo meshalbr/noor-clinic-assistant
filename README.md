@@ -1,0 +1,75 @@
+# Noor: an AI receptionist for clinics
+
+Noor is a computer program that does part of a clinic receptionist's job. A patient writes to the clinic, in Arabic
+(including everyday Saudi Arabic) or in English, and Noor answers questions about the clinic, finds a free
+appointment, and books, moves or cancels it. Noor never changes an appointment on its own: the patient has to press a
+Confirm button first. When a question needs a person, Noor passes the conversation to the clinic's staff, who have
+their own dashboard.
+
+- Pictures and a demo video: https://github.com/meshalbr/noor-showcase
+- Website: https://noor-assistant.pages.dev
+
+## What is in this repo
+
+| Folder or file | What it holds |
+|---|---|
+| `assistant/` | The program itself (Python, FastAPI): the conversation, booking rules, safety checks, patient files, the staff dashboard's server side, and one part per channel (website, WhatsApp, Instagram, Messenger, phone, SMS) |
+| `web/` | The pages people see: the patient chat, the staff dashboard, the operator page, a browser test phone, and a small script that adds a chat button to any website |
+| `tests/` | Automated tests (pytest). They use a scripted stand-in for the AI model, so they need no internet and no API key |
+| `scripts/` | Helpers: checks against the real AI model, small windows that help connect WhatsApp, a phone number or SMS, and demo data |
+| `config/clinic.yaml` | The settings of one made-up demo clinic: its facts, prices, rules, colours and AI model |
+| `demo-site/` | A made-up clinic website with the chat button on it |
+| `docs/install-on-your-website.md` | A short guide in Arabic for adding the chat button to a clinic's existing website |
+| `start.bat`, `connect-*.bat` | Windows shortcuts. They point to Python on the author's own laptop, so edit the path before using them |
+| `SECURITY.md` | The safety and privacy rules, the real incidents behind them, and the test that checks each rule |
+
+## How to run it
+
+You need Python (it was tested with Python 3.11) and a free API key from Groq (console.groq.com).
+
+```
+python -m pip install -r requirements.txt
+copy .env.example .env
+```
+
+Open `.env` and put your key after `GROQ_API_KEY=`. Then create a staff login (it asks for a password of 12 or more
+characters) and start the server:
+
+```
+python -m assistant.cli add-user owner owner
+python -m uvicorn assistant.api.platform:app --host 127.0.0.1 --port 8790
+```
+
+- Patient chat: http://127.0.0.1:8790/
+- Staff dashboard: http://127.0.0.1:8790/admin
+
+The demo clinic, its doctors and its patients are all made up. In demo mode the one-time code a patient would get on
+their phone is shown on screen instead.
+
+## How to run the tests
+
+```
+python -m pytest -q
+```
+
+On 13 December 2026 this copy ran 804 tests and all 804 passed. The full run takes about 5 minutes.
+
+`scripts/live_check.py` and `scripts/live_suite.py` talk to the real AI model, so they need the API key and use it.
+
+## Status
+
+- Noor is a working product built by one student.
+- No clinic uses it yet.
+- WhatsApp, Instagram, Messenger, phone calls and SMS are built and covered by tests, but each one needs the clinic's
+  own accounts (for example a Meta business account or a phone number) before it can go live.
+- The code was written largely with an AI coding assistant (Claude Code), under my direction: I decided what it should
+  do and I tested it.
+- Before a real clinic uses it, patient data rules (the Saudi PDPL) need a model hosted in Saudi Arabia or legal
+  clearance; see `SECURITY.md`.
+
+## License
+
+All rights reserved. See `LICENSE`.
+
+You may read this code. You may not copy, reuse, change, share or sell it, or run it as a service, without my written
+permission.

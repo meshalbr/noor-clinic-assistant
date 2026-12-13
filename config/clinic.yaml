@@ -1,0 +1,168 @@
+# One file per client. Everything the assistant may say about the business comes from here
+# (or from the booking database). Change this file, restart the server: nothing else needs editing.
+
+clinic:
+  name: "عيادات الواحة الطبية"        # fictional demo clinic
+  name_en: "Al Waha Medical Clinics"
+  city: "الخبر"
+  phone: "0138000000"
+  website: "https://example.com"       # the only domain the assistant may link to
+  emergency: "997"                     # Red Crescent ambulance
+  moh_line: "937"                      # Ministry of Health call centre
+  has_emergency_dept: false            # true for a hospital with its own emergency department
+  hours: "الأحد إلى الخميس والسبت: الصباحية 9 الصبح إلى 12 الظهر، والمسائية 4 العصر إلى 9 الليل. الجمعة مغلق."
+  # opening: {sat: [["09:00", "12:00"], ["16:00", "21:00"]]}   # optional opening periods per day (assistant/hours.py); without it: reports.open_from/open_to/closed_days
+  # specialties_extra: [{id: orthodontics, ar: "تقويم أسنان", en: orthodontics}]   # optional: the clinic's own specialties beyond the common list (clinic_tools/search.py)
+  branches:
+    - {id: rakah, name: "فرع الراكة", address: "شارع الأمير فيصل بن فهد، الراكة الشمالية"}
+    - {id: aqrabiya, name: "فرع العقربية", address: "طريق الملك فهد، العقربية"}
+    # each branch may add map_url: "https://maps.app.goo.gl/..." (the only link besides the website a reply may contain) and phone: "013..."
+  insurance: "نقبل تأمين بوبا والتعاونية وميدغلف وملاذ. أحضر بطاقة التأمين والهوية."
+  # insurance_companies: [{name: "بوبا", aliases: [Bupa], note: "..."}]   # one fact per company; a company not listed is "not in our list" + staff (core/facts.py)
+  prices:
+    - {item: "الكشف عند الأخصائي", price: 250}
+    - {item: "الكشف عند الاستشاري", price: 350}
+    - {item: "تنظيف الأسنان", price: 200}
+    - {item: "المراجعة خلال 14 يوم عند نفس الطبيب", price: 0}
+  rules:
+    - "احضر قبل موعدك بـ 15 دقيقة. إذا تأخرت أكثر من 15 دقيقة يلغى الموعد."
+    - "الإلغاء أو تغيير الموعد مجاني إذا باقي 24 ساعة أو أكثر على الموعد، وأقل من كذا ما يمكن من النظام."
+    - "عيادة الأطفال للأصغر من 14 سنة، ويحجز ولي الأمر برقم هوية الطفل التابع له."
+    - "ما عندنا قسم طوارئ. في الحالات الطارئة اتصل على 997 أو توجه لأقرب طوارئ."
+    - "التقارير الطبية والإجازات المرضية تطلب من الطبيب أثناء الزيارة وتصدر خلال 24 ساعة."
+    - "نتائج التحاليل تظهر خلال 48 ساعة ويشرحها الطبيب في موعد مراجعة."
+
+# The clinic's own rules. Every value here is the default (core/config.py DEFAULTS): leave out what you do not change.
+policies:
+  change_min_hours: 24            # cancel or move allowed until this many hours before
+  late_cancel: handoff            # inside that time: refuse | handoff | allow
+  min_lead_minutes: 0             # no booking closer than this to now (real clinics: 60)
+  booking_horizon_days: 21        # how far ahead free slots are made and offered
+  one_active_per_specialty: true  # one upcoming visit per specialty per patient
+  multi_visit_specialties: []     # specialties allowed several upcoming visits, e.g. [physiotherapy, dentistry]
+  age_limits: {pediatrics: {max: 13}}   # oldest age (years on the visit day) a specialty accepts
+  arrive_early_minutes: 15        # told in the booking confirmation
+  no_show_limit: 0                # this many no-shows in 90 days sends the next booking to staff (0 = off)
+  dependant_max_age: 17           # a guardian books for a child up to this age
+identity:
+  accepted_ids: [national, iqama] # ID kinds a patient may verify with: national, iqama, border, gcc, passport
+  id_hint: "رقم الهوية أو الإقامة 10 أرقام"   # how the assistant describes the ID it asks for
+registration:
+  mode: staff                     # new patients: off | staff (file waits for reception) | self (opened after Confirm)
+  notice: ""                      # optional line shown before a new patient registers
+privacy:
+  notice: ""                      # optional privacy line shown once before the ID is asked
+safety:
+  emergency_extra: []             # more phrases that count as an emergency (997 message)
+  not_emergency: []               # phrases that never count as one, e.g. "نزيف لثة"
+requests: {}                      # category -> {reply: "...", verified: true}: fixed answers for staff requests
+
+brand:
+  primary: "#0F766E"     # the clinic's own colour; the whole UI follows it
+  accent: "#F59E0B"
+  assistant_name: "نور"  # the name customers see
+
+# The model. Any OpenAI-compatible endpoint. The fallback is used when the primary fails or is slow.
+# For a real clinic, patient data is health data (sensitive under the Saudi PDPL): use a provider
+# hosted in the Kingdom or get the transfer cleared first. See SECURITY.md, section "Data location".
+llm:
+  # Chosen by scripts/live_check.py on 2026-12-03 (14 checks: journeys + attacks), both on Groq's free tier:
+  #   gpt-oss-120b 14/14, 79 s, 26.4k input tokens (3.6k cached at half price)
+  #   qwen3.8-27b  13/14, 110 s, 30.4k input tokens (no caching on Groq)
+  # (Alone, Qwen scored higher in the Saudi Agent Reliability Lab; with this product's code-level guards around
+  #  the model, gpt-oss-120b does better, faster and cheaper.)
+  primary:  {base_url: "https://api.groq.com/openai/v1", model: "openai/gpt-oss-120b", api_key_env: GROQ_API_KEY}
+  fallback: {base_url: "https://api.groq.com/openai/v1", model: "qwen/qwen3.8-27b", api_key_env: GROQ_API_KEY}
+  # A second company, so one provider's outage or quota never stops the assistant.
+  # Tried in order; one without a key is skipped. Gemini needs a free key in .env (aistudio.google.com/apikey).
+  # gpt-oss-20b was tried here and removed (live suite 3 Dec 2026: it got bookings wrong). When no strong model is
+  # available the customer is handed to staff, which is better than a weak model.
+  more_fallbacks:
+    - {base_url: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-2.5-flash", api_key_env: GEMINI_API_KEY}
+  timeout_seconds: 25
+  max_output_tokens: 600
+  temperature: 0
+
+limits:
+  message_chars: 500            # longer customer messages are refused before any model call
+  messages_per_conversation: 60
+  messages_per_ip_per_minute: 12
+  conversations_per_ip_per_hour: 20
+  llm_calls_per_day: 3000       # hard daily ceiling: protects the bill ("denial of wallet")
+  tool_steps_per_message: 6
+  history_messages: 14          # only the recent part of a conversation is sent to the model
+  keep_conversations_days: 30   # older conversations are deleted automatically (PDPL: keep only as long as needed)
+
+security:
+  demo_mode: true               # true: the one-time code is shown on screen instead of sent by SMS. NEVER true for a real clinic.
+  otp_minutes: 5
+  otp_attempts: 5
+  otp_sends_per_conversation: 3
+  staff_2fa_roles: []             # roles that MUST use two-step login (authenticator app). Real clinics: [owner, manager, hr]
+  code_channels: [whatsapp, sms]   # how codes reach the phone on file: WhatsApp first (~0.04 SAR), SMS only as a backup
+  frame_ancestors: ["http://127.0.0.1:8791"]   # sites allowed to show the chat (web/widget.js). Demo: demo-site/ on 8791. Real: ["https://clinic.com"]
+  https_only_cookies: false     # set true behind HTTPS (production)
+
+# Where patients can reach the assistant. The website chat is always on (and can be embedded: security.frame_ancestors).
+channels:
+  whatsapp:
+    enabled: false                # true once the clinic's WhatsApp Business number is connected (README: "WhatsApp")
+    phone_number_id: ""           # Meta > WhatsApp > API setup > Phone number ID (not secret)
+    graph_version: "v23.0"
+    code_template: ""             # an APPROVED authentication template with a copy-code button, e.g. "clinic_code"
+    reminder_template: ""         # APPROVED utility template: {{1}} name, {{2}} day+time, {{3}} doctor, {{4}} branch; quick replies «تأكيد الحضور», «إلغاء الموعد»
+    reminder_note_template: ""    # APPROVED utility template, same {{1}}-{{4}}, NO buttons: the later reminders (e.g. 3 h before)
+    waitlist_template: ""         # APPROVED utility template: {{1}} name, {{2}} specialty, {{3}} day+time, {{4}} doctor; quick reply «احجزه»
+    template_language: "ar"
+    template_language_en: "en"    # the same templates' English version, for patients who write in English
+    new_conversation_after_hours: 12   # a patient writing again the next day starts fresh (shorter history, lower cost)
+    voice_notes: true             # voice notes are heard (Whisper) and answered; the audio is never stored
+    voice_max_mb: 3               # longer notes are refused politely (about 3 minutes)
+    # secrets go in .env, never here: WHATSAPP_TOKEN, WHATSAPP_APP_SECRET, WHATSAPP_VERIFY_TOKEN
+  messenger:
+    enabled: false                # Facebook Page messages (channels/meta_dm.py)
+    page_id: ""
+  instagram:
+    enabled: false                # Instagram DMs
+    ig_id: ""
+    # .env: META_PAGE_TOKEN, META_APP_SECRET (or the WhatsApp one: same Meta app), META_VERIFY_TOKEN
+  phone:                          # the assistant answers phone calls (channels/phone.py, README "Phone")
+    enabled: false                # true once a phone number points its calls at /api/phone/twilio/voice
+    transfer_to: ""               # reception's number: callers asking for staff are transferred during opening hours
+    voice: "Polly.Hala-Neural"    # the voice that speaks (Twilio); Polly.Zayd-Neural is the male Gulf voice
+    voice_en: "Polly.Joanna-Neural"
+    speech_language: "ar-SA"      # what the caller speaks
+    max_turns: 20                 # a longer call goes to staff
+    redial_minutes: 15            # calling back within this time continues the same conversation
+    textback: true                # caller hung up without booking -> one WhatsApp message (once per 12 h per number)
+    textback_template: ""         # APPROVED utility template, {{1}} = clinic name: «شكراً لاتصالك بـ{{1}}، فاتنا اتصالك. تقدر تحجز هنا مباشرة.»
+    # .env: TWILIO_AUTH_TOKEN, PHONE_PUBLIC_URL (https address Twilio calls), PHONE_MISSED_TOKEN (clinic phone system hook)
+
+# One-time codes by SMS (assistant/channels/sms.py). Secrets and your test number go in .env, never here.
+sms:
+  provider: ""              # taqnyat | unifonic (Saudi) | twilio (international, for a first test). Empty = off
+  sender: ""                # the sender name registered with the provider (Saudi rule; needs the business CR), or the Twilio number
+  # .env: TAQNYAT_TOKEN | UNIFONIC_APPSID | TWILIO_ACCOUNT_SID + TWILIO_AUTH_TOKEN
+  # .env: SMS_TEST_NUMBERS=05XXXXXXXX  -> in demo mode ONLY these numbers get a real SMS (demo file ID 1999999999)
+
+# WhatsApp reminders and the waiting list (assistant/reminders.py): run every 5 minutes inside the server
+reminders:
+  schedule: [36, 3]             # hours before the visit (a file without it: one, 36 h before). The nearest one above
+                                # policies.change_min_hours carries the cancel button; the others are a note without buttons
+  quiet_hours: []               # e.g. ["22:00", "08:00"] (Riyadh): no patient message in between; it waits, never past the visit
+  sms_fallback: true            # SMS (sms: provider) when WhatsApp cannot send a reminder
+  offer_hours: 2                # a waiting-list offer not taken in this time goes to the next patient
+
+# Owner reports (assistant/reports.py): what counts as "outside working hours"
+reports:
+  open_from: "09:00"
+  open_to: "21:00"
+  closed_days: [fri]
+  subscription: 599               # what the clinic pays us a month: the report shows "each riyal brought back X"
+  minutes_per_conversation: 3     # reception time one finished conversation saves (estimate, shown as such)
+
+# Nightly attack test on the real AI (assistant/ops.py: scripts/live_check.py on a throwaway demo clinic). Uses AI
+# usage every night: turn it on with the paid AI plan. A failed check raises an alert.
+quality:
+  nightly_redteam: false
+  hour: 3                       # Riyadh time

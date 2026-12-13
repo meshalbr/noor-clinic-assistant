@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#062B2A">
+<title>اتصل بالعيادة · تجربة الرد الصوتي</title>
+<link rel="stylesheet" href="/static/phone.css">
+<script src="/static/phone.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">تجربة حية · بدون خط هاتف</p>
+    <h1>اتصل بـ<span id="clinicName">العيادة</span> وخل <span id="assistantName">نور</span> ترد عليك</h1>
+    <p>تكلم كأنك مريض: اسأل عن الأسعار، اطلب موعد، اختر الوقت بالأرقام، وأكد بضغطة. نفس المساعد ونفس قواعد الأمان اللي على الواتساب والموقع.</p>
+    <ul class="tips">
+      <li>اضغط زر الاتصال، ثم «اضغط وتكلم» وتكلم، ثم اضغط مرة ثانية لما تخلص.</li>
+      <li>ما عندك مايك؟ اكتب كلامك في الخانة تحت.</li>
+      <li>لما تسمع الخيارات، اضغط رقم الخيار من لوحة الأرقام.</li>
+    </ul>
+  </section>
+
+  <section class="phone" aria-label="الهاتف">
+    <div class="screen">
+      <div class="callbar">
+        <div class="who"><span class="avatar" aria-hidden="true">☎</span><div><b id="callTitle">العيادة</b><small id="callState">جاهز للاتصال</small></div></div>
+        <span class="timer" id="timer">00:00</span>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="pad" id="pad" aria-label="لوحة الأرقام">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="*">*</button><button data-k="0">0</button><button data-k="#">#</button>
+      </div>
+      <div class="keys" id="keys" aria-live="polite"></div>
+      <form class="type" id="typeForm" autocomplete="off">
+        <input id="typeIn" maxlength="300" placeholder="أو اكتب كلامك هنا…" aria-label="اكتب كلامك">
+        <button type="submit" aria-label="إرسال">إرسال</button>
+      </form>
+      <div class="actions">
+        <button class="talk" id="talk" disabled>🎙️ اضغط وتكلم</button>
+        <button class="call" id="call">📞 اتصال</button>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

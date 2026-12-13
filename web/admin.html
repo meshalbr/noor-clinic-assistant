@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم</title>
+<link rel="stylesheet" href="/static/admin.css">
+<script src="/static/admin.js" defer></script>
+<script src="/static/admin-overview.js" defer></script>
+<script src="/static/admin-handoffs.js" defer></script>
+<script src="/static/admin-appointments.js" defer></script>
+<script src="/static/admin-conversations.js" defer></script>
+<script src="/static/admin-documents.js" defer></script>
+<script src="/static/admin-assistant.js" defer></script>
+<script src="/static/admin-users.js" defer></script>
+<script src="/static/admin-audit.js" defer></script>
+<script src="/static/admin-reports.js" defer></script>
+<script src="/static/admin-settings.js" defer></script>
+<script src="/static/admin-desk.js" defer></script>
+<script src="/static/admin-patients.js" defer></script>
+<script src="/static/admin-inbox.js" defer></script>
+<script src="/static/admin-calendar.js" defer></script>
+</head>
+<body>
+<section class="login" id="loginView" hidden>
+  <form id="loginForm" class="login-card">
+    <div class="logo">◆</div>
+    <h1>لوحة تحكم المساعد</h1>
+    <p>للموظفين فقط. كل دخول وتغيير يسجل في السجل.</p>
+    <label>اسم المستخدم<input id="u" autocomplete="username" required></label>
+    <label>كلمة المرور<input id="pw" type="password" autocomplete="current-password" required></label>
+    <button type="submit">دخول</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</section>
+
+<div class="app" id="appView" hidden>
+  <aside class="side">
+    <div class="brand"><span class="logo">◆</span><div><b id="clinic">العيادة</b><small id="whoami"></small></div></div>
+    <nav id="nav"></nav>
+    <div class="switch-box">
+      <span>المساعد</span>
+      <button id="botSwitch" class="switch" type="button" role="switch" aria-checked="true"><i></i></button>
+    </div>
+    <button id="logout" class="ghost" type="button">تسجيل خروج</button>
+  </aside>
+  <main class="main">
+    <header class="top"><h2 id="title"></h2><span class="pill" id="pill"></span></header>
+    <div id="view"></div>
+  </main>
+</div>
+</body>
+</html>
