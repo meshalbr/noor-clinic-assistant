@@ -65,6 +65,14 @@ def _build(config_path: str | None, db_path: str | None, llm: LLM | None) -> Dep
         cfg["llm"]["primary"]["model"] = os.environ["CLINIC_MODEL_PRIMARY"]
     if os.environ.get("CLINIC_MODEL_FALLBACK"):
         cfg["llm"]["fallback"]["model"] = os.environ["CLINIC_MODEL_FALLBACK"]
+    if os.environ.get("CLINIC_LLM_BASE_URL"):   # point the primary server at a self-hosted model (llama-server, Ollama, ...)
+        cfg["llm"]["primary"]["base_url"] = os.environ["CLINIC_LLM_BASE_URL"]
+        cfg["llm"]["primary"].pop("api_key_env", None)   # local servers need no key
+    if os.environ.get("CLINIC_LLM_API_KEY_ENV"):
+        cfg["llm"]["primary"]["api_key_env"] = os.environ["CLINIC_LLM_API_KEY_ENV"]   # after the base-url switch, for self-hosted servers that do need a key
+    if os.environ.get("CLINIC_LLM_LOCAL_ONLY") == "1":   # patient messages never leave the clinic: primary server only
+        cfg["llm"]["fallback"] = None
+        cfg["llm"]["more_fallbacks"] = []
     store = Store(db_path or os.environ.get("CLINIC_DB", ROOT / "data" / "clinic.db"))
     if cfg.security.get("demo_data", cfg.security["demo_mode"]):   # fictional patients/doctors: the demo only
         seed_demo(store)
