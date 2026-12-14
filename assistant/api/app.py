@@ -193,7 +193,11 @@ def _pages(app: FastAPI, d: Deps) -> None:
         return {"ok": db_ok, "models": [{"model": e.model, "available": e.available()} for e in getattr(d.bot.llm, "endpoints", [])]}
 
     @app.get("/api/metrics")
-    def metrics():
+    def metrics(request: Request):
+        token = os.environ.get("CLINIC_METRICS_TOKEN")   # set it on servers the internet can reach
+        if token and not secrets.compare_digest(request.headers.get("authorization", "").encode(),
+                                                ("Bearer " + token).encode()):
+            raise HTTPException(401, "metrics token required")
         return PlainTextResponse(METRICS.render(), media_type="text/plain; version=0.0.4")
 
 

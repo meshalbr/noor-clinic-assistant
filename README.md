@@ -67,6 +67,7 @@ docker compose up -d
 To measure and watch it:
 
 - `GET /api/metrics` gives request and model-call counts and timings in Prometheus text format.
+- On a server the internet can reach, set `CLINIC_METRICS_TOKEN`; then /api/metrics answers only requests with the header `Authorization: Bearer <the token>`.
 - `python scripts/bench_llm.py --base-url http://127.0.0.1:8080/v1 --model qwen3.8-27b --out bench-qwen.json`
   measures a model server: how fast it answers (p50, p95) and tokens per second.
 - `python -m pip install -r requirements-dev.txt`, then
