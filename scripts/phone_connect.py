@@ -9,7 +9,7 @@ It also points your Twilio number at Noor, so calling that number from any phone
 stops the tunnel, and the server only if this window started it. Trial accounts first play a short Twilio message:
 press any key, then Noor speaks.
 
-    D:\\envs\\ssl\\pythonw.exe scripts\\phone_connect.py
+    .venv\\Scripts\\pythonw.exe scripts\\phone_connect.py
 """
 
 from __future__ import annotations

@@ -2,7 +2,7 @@
 Keys go into hidden boxes and are saved in clinic-assistant\\.env (never printed). Your number is saved as the only
 number that may receive SMS while the demo is on (the demo patients' made-up numbers never get one).
 
-    D:\\envs\\ssl\\pythonw.exe scripts\\sms_connect.py      (or double-click connect-sms.bat)
+    .venv\\Scripts\\pythonw.exe scripts\\sms_connect.py      (or double-click connect-sms.bat)
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ENV = ROOT / ".env"
-PY = r"D:\envs\sab\Scripts\python.exe"
+PY = str(ROOT / ".venv" / "Scripts" / "python.exe")   # the project's own Python (uv venv)
 NO_WINDOW = 0x08000000
 
 PROVIDERS = {
