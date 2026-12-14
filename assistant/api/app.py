@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
 from ..ai.agent import Assistant
@@ -29,6 +29,7 @@ from .. import ops
 from ..channels.sms import Sms, test_numbers
 from ..core import logs
 from ..core.config import ROOT, Config, load_config, load_env_file
+from ..core.metrics import METRICS
 from ..core.store import Store, seed_demo
 from ..knowledge.library import Library
 from . import calendar, channels, clinic_settings, customer, inbox, patients, phone, reception, staff
@@ -148,6 +149,8 @@ def _middleware(app: FastAPI, d: Deps) -> None:
         level = logging.WARNING if response.status_code >= 400 else logging.INFO
         log.log(level, "%s %s -> %s %dms", request.method, request.url.path.split("/api/chat/")[0] + (
             "/api/chat/…" if "/api/chat/" in request.url.path else ""), response.status_code, (time.monotonic() - t0) * 1000)
+        METRICS.inc("noor_http_requests_total", {"method": request.method, "status": str(response.status_code)})
+        METRICS.observe("noor_http_request_seconds", time.monotonic() - t0, {"method": request.method})
         return response
 
 
@@ -178,6 +181,10 @@ def _pages(app: FastAPI, d: Deps) -> None:
         except Exception:
             db_ok = False
         return {"ok": db_ok, "models": [{"model": e.model, "available": e.available()} for e in getattr(d.bot.llm, "endpoints", [])]}
+
+    @app.get("/api/metrics")
+    def metrics():
+        return PlainTextResponse(METRICS.render(), media_type="text/plain; version=0.0.4")
 
 
 def create_app(config_path: str | None = None, db_path: str | None = None, llm: LLM | None = None) -> FastAPI:
