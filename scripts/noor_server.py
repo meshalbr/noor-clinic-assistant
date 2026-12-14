@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ENV = ROOT / ".env"            # the server's shared keys (app secret, verify token, model keys)
-PY = r"D:\envs\sab\Scripts\python.exe"
+PY = str(ROOT / ".venv" / "Scripts" / "python.exe")   # the project's own Python (uv venv)
 PORT = 8790                    # start.bat's port
 LOG = ROOT / "logs" / "assistant.log"
 NO_WINDOW = 0x08000000         # CREATE_NO_WINDOW: no black console windows

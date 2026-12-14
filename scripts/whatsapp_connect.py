@@ -7,7 +7,7 @@ is no clinic's, so only the webhooks answer there, and each WhatsApp number goes
 own .env). Dashboard edits reach WhatsApp patients at once (no second copy with old facts). Closing the window stops
 the tunnel, and the server only if this window started it. The quick-tunnel address changes every time: step 5 shows it.
 
-    D:\\envs\\ssl\\pythonw.exe scripts\\whatsapp_connect.py
+    .venv\\Scripts\\pythonw.exe scripts\\whatsapp_connect.py
 """
 
 from __future__ import annotations
