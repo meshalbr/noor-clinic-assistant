@@ -20,7 +20,7 @@ their own dashboard.
 | `config/clinic.yaml` | The settings of one made-up demo clinic: its facts, prices, rules, colours and AI model |
 | `demo-site/` | A made-up clinic website with the chat button on it |
 | `docs/install-on-your-website.md` | A short guide in Arabic for adding the chat button to a clinic's existing website |
-| `start.bat`, `connect-*.bat` | Windows shortcuts. They point to Python on the author's own laptop, so edit the path before using them |
+| `start.bat`, `connect-*.bat` | Windows shortcuts. They use the project's own Python in `.venv` (make it with `python -m venv .venv`) |
 | `SECURITY.md` | The safety and privacy rules, the real incidents behind them, and the test that checks each rule |
 
 ## How to run it
@@ -92,7 +92,7 @@ so the faster model is the better default on this card; answer quality was not s
 python -m pytest -q
 ```
 
-On 13 December 2026 this copy ran 804 tests and all 804 passed. The full run takes about 5 minutes.
+On 14 December 2026 this copy ran 875 tests and all 875 passed. The full run takes about 2 minutes.
 
 `scripts/live_check.py` and `scripts/live_suite.py` talk to the real AI model, so they need the API key and use it.
 
