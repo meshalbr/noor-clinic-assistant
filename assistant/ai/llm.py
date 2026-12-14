@@ -26,6 +26,8 @@ from typing import Any
 
 import httpx
 
+from ..core.metrics import METRICS
+
 log = logging.getLogger("assistant.llm")
 QUICK_RETRY_MAX_S = 4      # a 429 asking for a longer wait is a used-up quota: pause the model, use the fallback
 PAUSE_MAX_S = 3600
@@ -89,17 +91,24 @@ class LLM:
         errors = []
         for i, ep in enumerate(self.endpoints):
             if not ep.available():
+                METRICS.inc("noor_llm_calls_total", {"model": ep.model, "outcome": "skipped"})
                 errors.append(f"{ep.model}: circuit open")
                 continue
+            t0 = time.monotonic()
             try:
                 turn = self._call(ep, messages, tools)
                 ep.ok()
                 turn.usage["fallback"] = i > 0
                 if errors:
                     log.warning("fallback to %s because %s", ep.model, "; ".join(errors))
+                METRICS.inc("noor_llm_calls_total", {"model": ep.model, "outcome": "ok"})
+                METRICS.observe("noor_llm_seconds", time.monotonic() - t0, {"model": ep.model})
+                METRICS.inc("noor_llm_tokens_total", {"model": ep.model, "direction": "in"}, turn.usage.get("in", 0))
+                METRICS.inc("noor_llm_tokens_total", {"model": ep.model, "direction": "out"}, turn.usage.get("out", 0))
                 return turn
             except LLMError as e:
                 ep.failed(e.retry_after)
+                METRICS.inc("noor_llm_calls_total", {"model": ep.model, "outcome": "error"})
                 errors.append(f"{ep.model}: {e}")
         raise LLMError("; ".join(errors))
 
