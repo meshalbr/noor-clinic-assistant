@@ -1,0 +1,14 @@
+.git
+.venv
+.env
+data
+logs
+tenants
+backups
+reports
+tests
+__pycache__
+*.pyc
+*.db
+mlruns
+.task
