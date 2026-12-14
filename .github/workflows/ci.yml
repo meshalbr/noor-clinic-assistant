@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install exact packages
+        run: pip install -r requirements.txt
+      - name: Run all tests
+        env:
+          CLINIC_NO_SCHEDULER: "1"
+        run: python -m pytest -q -p no:cacheprovider
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t noor:ci .
+      - name: Start it and wait for the health check
+        run: |
+          docker run -d --name noor -p 8790:8790 noor:ci
+          for i in $(seq 1 30); do
+            if curl -fs http://127.0.0.1:8790/api/health; then exit 0; fi
+            sleep 2
+          done
+          docker logs noor
+          exit 1
