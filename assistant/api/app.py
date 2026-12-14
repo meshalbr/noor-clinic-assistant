@@ -145,6 +145,8 @@ def _middleware(app: FastAPI, d: Deps) -> None:
             except Exception:
                 log.exception("scheduled daily jobs failed")
         if int(request.headers.get("content-length") or 0) > MAX_BODY:
+            METRICS.inc("noor_http_requests_total", {"method": request.method, "status": "413"})
+            METRICS.observe("noor_http_request_seconds", time.monotonic() - t0, {"method": request.method})
             return JSONResponse({"detail": "too large"}, status_code=413, headers={"X-Request-ID": trace})
         try:
             response = await call_next(request)
