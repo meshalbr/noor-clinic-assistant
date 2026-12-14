@@ -36,9 +36,12 @@ def rem(tmp_path, monkeypatch):
 
 
 def book(store, patient_id, hours_ahead, specialty="dentistry"):
-    start = (now_riyadh() + timedelta(hours=hours_ahead)).strftime("%Y-%m-%d %H:%M")
+    when = now_riyadh() + timedelta(hours=hours_ahead)
     with store.db() as c:
         doc = c.execute("SELECT id FROM doctors WHERE specialty=? LIMIT 1", (specialty,)).fetchone()[0]
+        while c.execute("SELECT 1 FROM slots WHERE doctor_id=? AND start=?", (doc, when.strftime("%Y-%m-%d %H:%M"))).fetchone():
+            when += timedelta(minutes=1)   # the demo already has a slot then (it fills whole hours): take the next free minute
+        start = when.strftime("%Y-%m-%d %H:%M")
         sid = c.execute("INSERT INTO slots(doctor_id, start, booked) VALUES (?,?,1)", (doc, start)).lastrowid
         aid = c.execute("INSERT INTO appointments(patient_id, slot_id, status, reason) VALUES (?,?, 'booked', 'فحص')", (patient_id, sid)).lastrowid
     return aid, sid
