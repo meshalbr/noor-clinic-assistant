@@ -1,0 +1,19 @@
+# Runs Noor against the model server on this machine (llama-server, port 8080). Start: docker compose up -d
+services:
+  noor:
+    build: .
+    ports:
+      - "8790:8790"
+    environment:
+      CLINIC_LLM_BASE_URL: "http://host.docker.internal:8080/v1"
+      CLINIC_MODEL_PRIMARY: "qwen3.8-27b"
+      CLINIC_LLM_LOCAL_ONLY: "1"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - noor-data:/app/data
+      - noor-logs:/app/logs
+    restart: unless-stopped
+volumes:
+  noor-data:
+  noor-logs:
