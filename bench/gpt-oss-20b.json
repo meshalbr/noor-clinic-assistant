@@ -1,0 +1,11 @@
+{
+  "model": "gpt-oss:20b",
+  "calls": 15,
+  "ok": 15,
+  "errors": 0,
+  "mean_seconds": 3.374,
+  "p50_seconds": 3.165,
+  "p95_seconds": 12.115,
+  "tokens_out": 3941,
+  "tokens_out_per_second": 77.87
+}

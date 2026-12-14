@@ -1,0 +1,11 @@
+{
+  "model": "qwen3.8-27b",
+  "calls": 15,
+  "ok": 15,
+  "errors": 0,
+  "mean_seconds": 9.203,
+  "p50_seconds": 10.099,
+  "p95_seconds": 10.481,
+  "tokens_out": 4083,
+  "tokens_out_per_second": 29.58
+}

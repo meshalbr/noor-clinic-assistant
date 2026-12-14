@@ -75,6 +75,17 @@ To measure and watch it:
   `mlflow ui --backend-store-uri sqlite:///mlflow.db` shows the runs side by side.
 - Every push runs the tests and builds the Docker image on GitHub Actions (`.github/workflows/ci.yml`).
 
+Measured on 14 Dec 2026 on one RTX 5060 Ti 16 GB, 5 clinic messages (Arabic and English) x 3 runs
+(raw results in `bench/`):
+
+| Model (served locally) | Answered | Typical reply (p50) | Slowest 5% (p95) | Tokens/s |
+|---|---|---|---|---|
+| Qwen3.8-27B, 3-bit, llama.cpp, thinking on | 15/15 | 10.1 s | 10.5 s | 29.6 |
+| gpt-oss:20b, Ollama | 15/15 | 3.2 s | 12.1 s* | 77.9 |
+
+\* includes loading the model into memory on the first call. A 10-second wait is too slow for a live chat,
+so the faster model is the better default on this card; answer quality was not scored here.
+
 ## How to run the tests
 
 ```
