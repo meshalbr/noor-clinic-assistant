@@ -89,7 +89,6 @@ every text with textContent, and obeys a "close" message only from the assistant
 ## Not done yet (honest list)
 
 - SMS: built and tested (Taqnyat, Unifonic, Twilio); goes live once the clinic has a provider account and an approved sender name
-- Arabic number words ("مية وخمسين") slip past the number check; digits are checked
 - Rate limits live in one server process's memory (use Redis or similar when running several servers)
 - PDF upload needs `pypdf` installed
 - No penetration test by a third party yet
