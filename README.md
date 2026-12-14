@@ -83,8 +83,10 @@ Measured on 14 Dec 2026 on one RTX 5060 Ti 16 GB, 5 clinic messages (Arabic and 
 | Qwen3.8-27B, 3-bit, llama.cpp, thinking on | 15/15 | 10.1 s | 10.5 s | 29.6 |
 | gpt-oss:20b, Ollama | 15/15 | 3.2 s | 12.1 s* | 77.9 |
 
-\* includes loading the model into memory on the first call. A 10-second wait is too slow for a live chat,
-so the faster model is the better default on this card; answer quality was not scored here.
+\* includes loading the model into memory on the first call. This table measures speed only. Quality points the
+other way: in the live suite of 3 Dec 2026 gpt-oss-20b got bookings wrong and was removed, while Qwen3.8-27B
+passed 13 of 14 live checks (see the notes in `config/clinic.yaml`). So the accurate local model is too slow
+with thinking on, and the fast one is not accurate enough: neither is ready as the only model yet.
 
 ## How to run the tests
 
