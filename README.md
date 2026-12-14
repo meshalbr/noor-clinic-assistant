@@ -46,6 +46,34 @@ python -m uvicorn assistant.api.platform:app --host 127.0.0.1 --port 8790
 The demo clinic, its doctors and its patients are all made up. In demo mode the one-time code a patient would get on
 their phone is shown on screen instead.
 
+## Run it on your own model server
+
+Noor can talk to any model server that speaks the OpenAI chat format, such as llama.cpp's `llama-server` or
+Ollama, running on the clinic's own machine. Then patient messages never leave the clinic. Three settings
+switch it:
+
+| Setting | What it does |
+|---|---|
+| `CLINIC_LLM_BASE_URL` | The model server, for example `http://127.0.0.1:8080/v1` |
+| `CLINIC_MODEL_PRIMARY` | The name of the model that server runs |
+| `CLINIC_LLM_LOCAL_ONLY=1` | Turns off the cloud fallbacks, so messages go to that server only |
+
+With Docker, when the model server runs on the same machine on port 8080:
+
+```
+docker compose up -d
+```
+
+To measure and watch it:
+
+- `GET /api/metrics` gives request and model-call counts and timings in Prometheus text format.
+- `python scripts/bench_llm.py --base-url http://127.0.0.1:8080/v1 --model qwen3.8-27b --out bench-qwen.json`
+  measures a model server: how fast it answers (p50, p95) and tokens per second.
+- `python -m pip install -r requirements-dev.txt`, then
+  `python scripts/track_bench.py bench-qwen.json bench-gptoss.json` saves each result as an MLflow run, and
+  `mlflow ui --backend-store-uri sqlite:///mlflow.db` shows the runs side by side.
+- Every push runs the tests and builds the Docker image on GitHub Actions (`.github/workflows/ci.yml`).
+
 ## How to run the tests
 
 ```
