@@ -88,6 +88,33 @@ other way: in the live suite of 3 Dec 2026 gpt-oss-20b got bookings wrong and wa
 passed 13 of 14 live checks (see the notes in `config/clinic.yaml`). So the accurate local model is too slow
 with thinking on, and the fast one is not accurate enough: neither is ready as the only model yet.
 
+## How the AI model was chosen
+
+Before picking a model I built a separate test set (not public yet): 60 customer chats written in Saudi dialects
+(Najdi, Hijazi, Eastern, Southern) and Modern Standard Arabic, for a made-up clinic, delivery service and
+university. In each chat the model must use tools to do the real job, such as booking, moving or cancelling.
+A chat passes only if the database ends in the right state, the answer has the right facts and the model asked
+for consent before changing anything. Results, November 2026, one run per model:
+
+| Model | Chats passed | Success |
+|---|---|---|
+| Qwen3.8-27B (Groq free tier) | 50/60 | 83% |
+| gpt-oss-120b (Groq free tier) | 38/60 | 63% |
+| gpt-oss-20b (Groq free tier) | 26/60 | 43% |
+| ALLaM-2-7B (Groq free tier) | 7/60 | 12% |
+| Qwen2.5-3B, 4-bit, on a laptop CPU | 7/60 | 12% |
+| A model that does nothing (baseline) | 4/60 | 7% |
+
+The test set narrowed the choice to two models, Qwen3.8-27B and gpt-oss-120b, and ruled out the rest. The final
+pick was made inside Noor itself, with its safety checks around the model: in the live check of 3 Dec 2026
+(14 checks: booking journeys and attacks, `scripts/live_check.py`) gpt-oss-120b passed 14/14 in 79 s and Qwen3.8-27B
+13/14 in 110 s. So Noor uses gpt-oss-120b first and Qwen3.8-27B as the backup. The lesson: a model's score on its
+own is not its score inside your product.
+
+Limits: one run each at temperature 0, and two runs of the same model already disagree on several chats, so
+differences of a few chats are noise. ALLaM, a model made for Arabic, made only one tool call in 60 chats: it
+answered in good Arabic but did not do the task.
+
 ## How to run the tests
 
 ```
